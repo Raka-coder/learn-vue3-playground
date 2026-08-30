@@ -179,29 +179,6 @@ learn-vue3-playground/
 
 ---
 
-## 🌐 Deployment
-
-Aplikasi ini adalah Static Single Page Application (SPA) murni, sehingga dapat di-deploy dengan sangat mudah di berbagai platform hosting modern:
-
-### Vercel
-```bash
-# Menggunakan Vercel CLI
-npx vercel
-```
-*Atau sambungkan repositori GitHub `Raka-coder/learn-vue3-playground` langsung ke dashboard Vercel (Framework Preset: **Vite**).*
-
-### Netlify
-```bash
-# Menggunakan Netlify CLI
-npx netlify deploy --prod --dir=dist
-```
-
-### GitHub Pages
-1. Pastikan `base: './'` dikonfigurasi pada `vite.config.js`.
-2. Jalankan `npm run build` dan push folder `dist/` ke branch `gh-pages`.
-
----
-
 ## ❓ Troubleshooting & FAQ
 
 #### Q: Mengapa icon PrimeIcons `pi pi-*` tidak muncul?
@@ -214,13 +191,3 @@ npx netlify deploy --prod --dir=dist
 > 3. Daftarkan modul baru pada array `curriculumGroups` di [`src/modules/registry.js`](src/modules/registry.js).
 
 ---
-
-## 📄 Lisensi
-
-Proyek ini dilisensikan di bawah **[MIT License](LICENSE)** - bebas digunakan untuk keperluan edukasi, pembelajaran, dan pengembangan portofolio.
-
----
-
-<p align="center">
-  Dibuat dengan ❤️ oleh <a href="https://github.com/Raka-coder"><strong>Raka Restu Pratama</strong></a> untuk komunitas pengembang <strong>Vue.js</strong>.
-</p>
