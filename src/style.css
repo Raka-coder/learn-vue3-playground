@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+/* Global CSS Theme Variables & Reset */
+:root {
+  --bg-app: #f8fafc;
+  --bg-header: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-box: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+  --border-color: #e2e8f0;
+  --border-subtle: #cbd5e1;
+  --accent-color: #42b883;
+  --accent-hover: #33a06f;
+  --accent-subtle: #ecfdf5;
+  --accent-text: #065f46;
+  --code-bg: #0f172a;
+  --code-text: #38bdf8;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-app: #090d16;
+  --bg-header: #111827;
+  --bg-card: #131d31;
+  --bg-subtle: #1e293b;
+  --bg-box: #182338;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
+  --border-color: #263854;
+  --border-subtle: #334a6e;
+  --accent-color: #42b883;
+  --accent-hover: #33a06f;
+  --accent-subtle: rgba(66, 184, 131, 0.15);
+  --accent-text: #4ade80;
+  --code-bg: #070c18;
+  --code-text: #38bdf8;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Global input & button resets matching theme */
+input, select, textarea {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent-color);
+  border-color: transparent;
+}
+
+/* ================= COMPREHENSIVE THEME OVERRIDES ================= */
+.demo-card {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+/* Boxes & Containers */
+.box, .sub-box, .preview-box, .store-bar, .user-row, .cart-item, 
+.player-card, .tab-body, .setting-row, .html-container, .media-preview,
+.catalog-item, .router-viewport, .modal-card, .modal-header, .modal-footer,
+.rules-list, .tree-view, .grandchild, .middle-child, .todo-card {
+  background: var(--bg-box) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Headings & Text */
+h1, h2, h3, h4, h5, h6, strong, b {
+  color: var(--text-main) !important;
+}
+
+p, span:not(.badge):not(.counter):not(.pill-number):not(.p-badge):not(.p-tag-label), li, label, .desc, .subtitle, small, .separator {
+  color: var(--text-main);
+}
+
+.desc, .subtitle, small, .sub-text, .comment, .email, .note, .status-indicator {
+  color: var(--text-muted) !important;
+}
+
+/* Native buttons only (do not override PrimeVue .p-button severity styles!) */
+button:not(.p-button):not(.btn-primary):not(.pill-btn):not(.cat-btn):not(.theme-toggle-btn):not(.btn-retry):not(.arrow-btn) {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+button:not(.p-button):not(.btn-primary):not(.pill-btn):not(.cat-btn):not(.theme-toggle-btn):hover {
+  background: var(--bg-subtle) !important;
+}
+
+/* Form Inputs */
+.input-box, .input-todo, .custom-input, .input-area, .text-field, .notes-box, select {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Light / Dark Adaptive Badges */
+[data-theme="dark"] .badge.admin { background: rgba(239, 68, 68, 0.2) !important; color: #f87171 !important; }
+[data-theme="dark"] .badge.user { background: rgba(59, 130, 246, 0.2) !important; color: #60a5fa !important; }
+[data-theme="dark"] .badge.guest { background: rgba(148, 163, 184, 0.2) !important; color: #cbd5e1 !important; }
+[data-theme="dark"] .toggle-box { background: rgba(16, 185, 129, 0.15) !important; color: #34d399 !important; border-left-color: #10b981 !important; }
+[data-theme="dark"] .total-box { background: rgba(20, 184, 166, 0.15) !important; color: #2dd4bf !important; }
+[data-theme="dark"] .sub-box.error { background: rgba(239, 68, 68, 0.15) !important; border-color: #ef4444 !important; }
+[data-theme="dark"] .sub-box.success { background: rgba(16, 185, 129, 0.15) !important; border-color: #10b981 !important; }
+[data-theme="dark"] .preview-box.is-error { background: rgba(239, 68, 68, 0.15) !important; border-color: #ef4444 !important; color: #fca5a5 !important; }
+[data-theme="dark"] .preview-box.is-active { background: rgba(16, 185, 129, 0.15) !important; border-color: #10b981 !important; color: #6ee7b7 !important; }
+[data-theme="dark"] .box-content, [data-theme="dark"] .static-box { background: var(--bg-subtle) !important; color: var(--text-main) !important; }
+[data-theme="dark"] .suspense-fallback { background: rgba(245, 158, 11, 0.15) !important; color: #fbbf24 !important; border-color: #f59e0b !important; }
+[data-theme="dark"] .quote-box { background: var(--bg-subtle) !important; border-left-color: #42b883 !important; }
+[data-theme="dark"] blockquote { color: var(--text-main) !important; }
+[data-theme="dark"] .tag-list li { background: rgba(56, 189, 248, 0.15) !important; color: #38bdf8 !important; }
+[data-theme="dark"] .role-tag { background: rgba(56, 189, 248, 0.15) !important; color: #38bdf8 !important; }
+[data-theme="dark"] .score-badge { background: rgba(74, 222, 128, 0.15) !important; color: #4ade80 !important; }
+[data-theme="dark"] .type-badge { background: rgba(56, 189, 248, 0.15) !important; color: #38bdf8 !important; }
+[data-theme="dark"] .counter-badge { background: rgba(99, 102, 241, 0.2) !important; color: #a5b4fc !important; }
+[data-theme="dark"] .qty-tag { background: var(--bg-subtle) !important; color: var(--text-main) !important; }
+[data-theme="dark"] .custom-toggle { background: var(--bg-subtle) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
+[data-theme="dark"] .custom-toggle.active { background: rgba(16, 185, 129, 0.2) !important; color: #34d399 !important; border-color: #10b981 !important; }
+[data-theme="dark"] .tabs button:not(.p-button) { background: var(--bg-card) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
+[data-theme="dark"] .tabs button:not(.p-button).active { background: var(--accent-color) !important; color: #ffffff !important; }
+[data-theme="dark"] .nav-links button:not(.p-button) { background: var(--bg-card) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
+[data-theme="dark"] .nav-links button:not(.p-button).active { background: var(--accent-color) !important; color: #ffffff !important; }
+[data-theme="dark"] .tab-buttons button:not(.p-button) { background: var(--bg-card) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
+[data-theme="dark"] .tab-buttons button:not(.p-button).active { background: var(--accent-color) !important; color: #ffffff !important; }
+[data-theme="dark"] .memo-item { background: var(--bg-card) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
+[data-theme="dark"] .memo-item.active { background: rgba(16, 185, 129, 0.2) !important; color: #34d399 !important; border-color: #10b981 !important; }
